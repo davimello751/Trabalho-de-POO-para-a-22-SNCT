@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset='utf-8'>
+        <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+        <title>Trabalho para a 22° SNCT</title>
+        <meta name='viewport' content='width=device-width, initial-scale=1'>
+        
+        <!-- Importa o arquivo CSS externo (se existir um main.css separado) -->
+        <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+        
+        <!-- Importa o script JavaScript externo (caso usado) -->
+        <script src='main.js'></script>
+        
+        <!-- Importa as fontes do Google Fonts usadas na página -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+        <!-- ======================== ESTILOS INTERNOS ======================== -->
+        <style>
+        /*
+        CSS principal responsável pelo visual do site.
+        O tema usa tons de azul para combinar com o tema "Planeta Água".
+        */
+
+        /* ------------------ CORES TEMA ------------------
+        Azul Escuro (Mar Profundo): #004d99
+        Azul Médio (Oceano): #0077b6
+        Azul Claro (Água): #B3D9FF
+        Fundo Neutro (Areia/Fundo): #f4f4f9
+        Texto Principal: #333
+        ------------------------------------------------- */
+
+        /* CONFIGURAÇÃO GERAL DO SITE */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Roboto', sans-serif; /* Define a fonte base */
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #f4f4f9; /* Fundo claro e suave */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* CONTAINER CENTRAL DO CONTEÚDO */
+        .site-main {
+            max-width: 1000px; /* Limita largura para melhor leitura */
+            margin: 20px auto; /* Centraliza o conteúdo */
+            padding: 0 20px;
+        }
+
+        /* -------------------- MELHORIAS VISUAIS -------------------- */
+
+        /* Espaçamento maior e line-height mais confortável nos cards */
+        .content-card {
+            margin-bottom: 35px; /* Mais espaço entre os cards */
+            line-height: 1.7; /* Melhor leitura do texto */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Para efeito hover */
+        }
+
+        /* Efeito hover suave: levanta o card e aumenta a sombra */
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Links dentro do conteúdo (não só recursos) */
+        .content-card a {
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease, text-decoration 0.3s ease;
+        }
+
+        .content-card a:hover {
+            color: #004d99;
+            text-decoration: underline;
+        }
+
+        /* -------------------- CABEÇALHO -------------------- */
+        .site-header {
+            background-color: #0077b6; /* Azul oceano */
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .site-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            color: white; /* Cor do título */
+            margin-bottom: 5px;
+            text-transform: uppercase; /* Deixa o título em maiúsculas */
+        }
+
+        .site-header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .site-header a {
+            color: #B3D9FF; /* Azul claro para destaque de link */
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* -------------------- TÍTULOS -------------------- */
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700; 
+            color: #004d99; /* Azul mais escuro */
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        h2 {
+            border-bottom: 2px solid #B3D9FF; /* Linha decorativa abaixo do título */
+            padding-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        /* -------------------- SEÇÕES DE CONTEÚDO -------------------- */
+        .intro, .content, .resources {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 8px; /* Bordas arredondadas */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Sombra suave */
+        }
+
+        /* Destaques em negrito */
+        strong {
+            color: #0077b6;
+            font-weight: 700;
+        }
+
+        /* Listas organizadas (UL e OL) */
+        ul, ol {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+       /* ===================== SEÇÃO RECURSOS ===================== */
+
+        /* Variáveis de cores para facilitar manutenção */
+        :root {
+            --azul-escuro: #004d99;
+            --azul-claro: #0077b6;
+            --fundo-claro: #f0f8ff;
+        }
+
+        /* Container da seção */
+        .resources {
+            font-family: 'Roboto', sans-serif;
+            margin-bottom: 40px;
+        }
+
+        /* -------------------- LINKS EM LISTAS -------------------- */
+        .resources li a {
+            color: var(--azul-escuro);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .resources li a:hover {
+            color: var(--azul-claro);
+            text-decoration: underline;
+        }
+
+        /* -------------------- TABELA DE RECURSOS -------------------- */
+        .resources table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-top: 15px;
+        }
+
+        /* Cabeçalho da tabela */
+        .resources th {
+            background-color: var(--azul-claro);
+            color: white;
+            text-align: left;
+            padding: 12px;
+        }
+
+        /* Células da tabela */
+        .resources td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Efeito hover em linhas */
+        .resources tbody tr:hover {
+            background-color: var(--fundo-claro);
+        }
+
+        /* Links dentro da tabela */
+        .resources table a {
+            color: var(--azul-claro);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .resources table a:hover {
+            color: var(--azul-escuro);
+            text-decoration: underline;
+        }
+
+
+        /* -------------------- RODAPÉ -------------------- */
+        .site-footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #B3D9FF;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+
+        </style>
+    </head>
+
+    <body>
+
+        <!-- ======================== CABEÇALHO PRINCIPAL ======================== -->
+        <header class="site-header">
+            <h1>Planeta Água: Nossa Conexão com o Oceano</h1>
+            <p>
+                A Ciência, a Tecnologia e a Cultura Oceânica como ferramentas para enfrentar a Crise Climática em nosso Território.
+            </p>
+            <p>
+                <a href="https://semanact.mcti.gov.br/" target="_blank" rel="noopener noreferrer">
+                    Evento: 22ª Semana Nacional de Ciência e Tecnologia (SNCT 2025)
+                </a>
+
+            </p>
+        </header>
+
+        <!-- ======================== CONTEÚDO PRINCIPAL ======================== -->
+        <main class="site-main">
+
+            <!-- ---------- INTRODUÇÃO ---------- -->
+            <section class="intro">
+                <h2>Introdução: Sem Azul, Não Há Verde</h2>
+                <p>
+                    O oceano cobre mais de 70% da superfície do planeta e desempenha um papel fundamental na regulação do clima global, na manutenção da biodiversidade e na sobrevivência das comunidades humanas. 
+                    O tema da 22ª SNCT reforça que <strong>terra e mar são interdependentes</strong> — ações em um impactam diretamente o outro.
+                </p>
+                <p>
+                    Este site apresenta o conceito de <strong>Cultura Oceânica</strong>, explorando como a ciência, a tecnologia e o conhecimento tradicional podem se unir para enfrentar os desafios das mudanças climáticas. 
+                    Aqui você encontrará informações, recursos e soluções práticas que destacam a importância de proteger nossos oceanos para garantir um futuro sustentável.
+                </p>
+            </section>
+
+
+            <!-- ---------- CONTEÚDO PRINCIPAL 1 ---------- -->
+            <section class="content">
+                <h2>O Oceano como Regulador Climático</h2>
+
+                <div class="content-card">
+                    <h3>O Efeito Estufa e o Calor Absorvido</h3>
+                    <p>
+                        O oceano funciona como o grande <strong>"ar-condicionado"</strong> do planeta. 
+                        Estima-se que ele absorve cerca de <strong>90% de todo o excesso de calor</strong> gerado pelos gases de efeito estufa na atmosfera (IPCC). 
+                        Essa capacidade tem mitigado o aquecimento atmosférico, mas tem um custo alto para o ambiente marinho.
+                    </p>
+                    <p>
+                        O calor absorvido resulta em duas consequências dramáticas. 
+                        A primeira é a <strong>expansão térmica da água</strong>, que, junto com o derretimento das calotas polares, é a principal causa da <strong>elevação do nível do mar</strong>. 
+                        A segunda é a <strong>elevação da temperatura da água superfícial</strong>, que provoca o <strong>branqueamento de corais</strong>. 
+                        No Brasil, essa elevação já dizimou corais no Nordeste em eventos de calor extremo, ameaçando o Banco dos Abrolhos, a maior concentração de recifes do Atlântico Sul.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Ameaça Silenciosa: A Acidificação Oceânica</h3>
+                    <p>
+                        A <strong>acidificação oceânica</strong>, frequentemente chamada de <strong>“o outro problema do CO₂”</strong>, ocorre quando parte do <strong>dióxido de carbono</strong> emitido pela atividade humana é absorvido pelo mar. 
+                        Ao reagir com a água, esse gás forma <strong>ácido carbônico</strong>, o que aumenta a concentração de íons de hidrogênio e provoca a <strong>redução do pH</strong> da água do oceano. 
+                        Essa mudança química, embora pareça sutil, tem efeitos profundos e duradouros sobre a vida marinha.
+                    </p>
+                    <p>
+                        Organismos que dependem de <strong>carbonato de cálcio</strong> para construir conchas e esqueletos — como <strong>moluscos</strong>, <strong>crustáceos</strong> e <strong>corais</strong> — são especialmente vulneráveis. 
+                        Com menos <strong>íons carbonato</strong> disponíveis, esses seres têm dificuldade de formar e manter suas estruturas calcárias, tornando-se mais frágeis diante de predadores, doenças e mudanças ambientais. 
+                        Nas regiões costeiras brasileiras, especialmente na <strong>Amazônia Azul</strong>, uma vasta área marítima brasileira de aproximadamente 5,7 milhões de km², que se estende do litoral até o limite exterior da plataforma continental, abrangendo a superfície, leito e subsolo marinhos, essa perda de resistência ameaça recifes, reduz a biodiversidade e compromete a <strong>cadeia alimentar oceânica</strong>.
+                    </p>
+                    <p>
+                        Além dos impactos ecológicos, a acidificação traz riscos para a <strong>segurança alimentar</strong> e para as <strong>economias costeiras</strong> que dependem da pesca e da maricultura. 
+                        A mitigação desse problema passa pela <strong>redução das emissões de CO₂</strong> em escala global e pelo <strong>investimento em práticas sustentáveis</strong>, como o monitoramento da qualidade da água e a <strong>restauração de habitats costeiros</strong>, que aumentam a resiliência dos ecossistemas marinhos.
+                    </p>
+                </div>
+
+
+                <div class="content-card">
+                    <h3>A Mitigação Climática e o Carbono Azul</h3>
+                    <p>
+                        O conceito de <strong>Carbono Azul</strong> refere-se ao carbono orgânico capturado e armazenado por ecossistemas costeiros vegetados, como <strong>manguezais</strong>, <strong>pradarias marinhas</strong> e <strong>pântanos salgados</strong>. 
+                        Esses ambientes funcionam como verdadeiros <strong>sumidouros de carbono</strong>, desempenhando um papel essencial no equilíbrio climático global.
+                    </p>
+                    <p>
+                        A importância do Carbono Azul está em sua <strong>alta capacidade de sequestro e armazenamento de CO₂</strong>. 
+                        Estudos indicam que os manguezais, por exemplo, podem <strong>reter até quatro vezes mais carbono por hectare</strong> do que muitas florestas tropicais terrestres, incluindo a própria Amazônia. Além disso, o carbono armazenado em seus sedimentos pode permanecer aprisionado por <strong>milhares de anos</strong>.
+                    </p>
+                    <p>
+                        Por isso, a <strong>conservação e restauração</strong> desses ecossistemas são estratégias fundamentais na luta contra as <strong>mudanças climáticas</strong>. 
+                        Além de reduzirem as emissões de dióxido de carbono, eles também oferecem <strong>proteção natural contra a erosão costeira</strong> e funcionam como <strong>berçários para diversas espécies marinhas</strong>, garantindo tanto a <strong>mitigação ambiental</strong> quanto a <strong>adaptação das comunidades costeiras</strong> aos impactos climáticos.
+                    </p>
+                </div>
+
+
+                <div class="content-card">
+                    <h3>A Conexão Litoral-Interior: O Oceano como Regulador Climático Nacional</h3>
+                    <p>
+                        O oceano desempenha um papel determinante na regulação do clima e do <strong>ciclo hidrológico</strong> do Brasil, com impactos que se estendem muito além da zona costeira. 
+                        Por conter cerca de 97% da água do planeta e absorver a maior parte da radiação solar, o oceano armazena e transporta calor e umidade, sendo a principal fonte de <strong>vapor d'água</strong> que alimenta as chuvas e os sistemas fluviais do continente.
+                    </p>
+                    <p>
+                        Essa conexão é visível na <strong>agricultura</strong>, setor altamente vulnerável às alterações nos padrões de precipitação. 
+                        Eventos de grande escala, como a Oscilação Sul do El Niño (<strong>ENOS</strong>), que engloba as fases <strong>El Niño</strong> (aquecimento anômalo do Pacífico) e <strong>La Niña</strong> (resfriamento anômalo), alteram drasticamente a circulação atmosférica e a disponibilidade hídrica em várias regiões.
+                    </p>
+                    <p>
+                        Durante o <strong>El Niño</strong>, o Brasil tipicamente enfrenta chuvas excessivas no Sul e secas severas no Nordeste e Norte, afetando a produtividade de <em>commodities</em> como soja e milho. 
+                        Já o <strong>La Niña</strong> costuma provocar o oposto: chuvas abundantes no Nordeste e estiagens prolongadas na Região Sul. 
+                        A compreensão e o monitoramento da dinâmica oceânica são, portanto, essenciais para a <strong>gestão de riscos agroclimáticos</strong> e para a <strong>segurança hídrica nacional</strong>.
+                    </p>
+                </div>
+
+
+
+            <!-- ---------- CONTEÚDO PRINCIPAL 2 ---------- -->
+            <section class="content">
+                <h2>Desafios e Soluções no Território Brasileiro</h2>
+
+                <div class="content-card">
+                    <h3>Erosão Costeira e Vulnerabilidade Social</h3>
+                    <p>
+                        A <strong>erosão costeira</strong> representa um dos impactos mais diretos do aumento do nível relativo do mar e da intensificação de eventos extremos, como ressacas. 
+                        Este fenômeno provoca o recuo progressivo da linha de costa, ameaçando gravemente a <strong>infraestrutura</strong> e a <strong>vulnerabilidade social</strong> nas zonas litorâneas do Brasil. 
+                        Cerca de 60% da população brasileira reside em cidades costeiras, muitas delas com ocupação irregular em áreas de risco, aumentando a perda de propriedades, a salinização de aquíferos e a degradação de ecossistemas protetores, como manguezais e restingas.
+                    </p>
+                    <p>
+                        A resposta a este desafio é multidisciplinar, envolvendo o <strong>monitoramento costeiro</strong> contínuo por meio de sensoriamento remoto e perfilagem praial, essencial para mapear o risco e subsidiar o planejamento urbano integrado.
+                    </p>
+                    <p>
+                        Em termos de mitigação, as soluções modernas se concentram em abordagens sustentáveis. 
+                        A <strong>bioengenharia costeira</strong> e as Soluções Baseadas na Natureza (SbN) têm ganhado destaque, utilizando o plantio de vegetação nativa, como restinga e marismas, para estabilizar dunas e promover a recuperação de habitats costeiros. 
+                        Essas estratégias oferecem alternativas mais resilientes e de menor impacto ambiental em comparação com obras de engenharia rígida, como paredões e espigões. 
+                        Uma gestão eficaz exige a integração de políticas públicas, ciência e engajamento comunitário, conforme preconiza o Gerenciamento Costeiro Integrado.
+                    </p>
+                </div>
+                
+                <div class="content-card">
+                    <h3>O Desafio do Lixo Marinho</h3>
+                    <p>
+                        O <strong>lixo marinho</strong>, majoritariamente composto por polímeros plásticos (macrolixo e <strong>microplásticos</strong>), é uma das maiores ameaças globais à saúde dos oceanos. 
+                        O Brasil figura entre os maiores contribuintes, com estimativas de que milhões de toneladas de plástico sejam lançadas no ambiente marinho anualmente, frequentemente originadas de fontes terrestres, como o descarte inadequado de resíduos sólidos urbanos.
+                    </p>
+                    <p>
+                        Os impactos são variados e profundos:
+                        <ul>
+                            <li><strong>Biodiversidade:</strong> inúmeras espécies marinhas, como peixes, tartarugas, aves e mamíferos, ingerem ou se enredam em plásticos, resultando em bloqueios intestinais, desnutrição e morte.</li>
+                            <li><strong>Ecossistemas:</strong> microplásticos afetam a base da cadeia alimentar marinha e podem transportar poluentes persistentes, comprometendo habitats críticos, como recifes de coral.</li>
+                            <li><strong>Saúde Humana:</strong> plásticos entram na cadeia trófica, sendo encontrados em organismos de relevância comercial, levantando preocupações sobre riscos toxicológicos e segurança alimentar.</li>
+                        </ul>
+                    </p>
+                    <p>
+                        Para enfrentar o problema, o Governo Federal instituiu o <strong>Plano Nacional de Combate ao Lixo no Mar (PNCLM)</strong> e a <strong>Estratégia Nacional do Oceano Sem Plástico (Enop)</strong>, coordenando políticas públicas e ações estratégicas. O combate efetivo depende da melhoria da infraestrutura de saneamento básico, do investimento em <strong>logística reversa</strong>, da promoção da <strong>economia circular</strong> e da redução do consumo de plásticos de uso único, abordando o problema desde a sua origem (<em>Source-to-Sea</em>).
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Recifes e Zonas Urbanas: Ameaças e Conservação</h3>
+                    <p>
+                        Os <strong>recifes de corais</strong> do Nordeste brasileiro, que oferecem <strong>serviços ecossistêmicos vitais</strong>, enfrentam intensa pressão devido à proximidade com zonas urbanas e atividades humanas. 
+                        A baixa cobertura de <strong>saneamento básico</strong> em muitas áreas costeiras resulta no lançamento de <strong>esgoto</strong> <strong>in natura</strong> ou insuficientemente tratado, elevando nutrientes e patógenos no ambiente marinho. 
+                        Esse excesso favorece a proliferação de <strong>algas</strong>, que competem e, muitas vezes, sufocam os <strong>corais</strong>, comprometendo sua <strong>sobrevivência</strong> e a <strong>biodiversidade associada</strong>.
+                    </p>
+                    <p>
+                        Além da <strong>poluição local</strong>, os <strong>corais</strong> sofrem com eventos de <strong>branqueamento</strong> provocados pelo <strong>aquecimento global</strong> e pelo aumento da <strong>temperatura da superfície do mar</strong>, como observado em episódios recentes na região.
+                    </p>
+                    <p>
+                        Em resposta, <strong>universidades</strong> (como <strong>UFPB</strong> e <strong>UFPE</strong>) e <strong>ONGs</strong> (como <strong>WWF-Brasil</strong>, <strong>Projeto Conservação Recifal - PCR</strong> e <strong>Instituto Recifes Costeiros</strong>) coordenam ações de <strong>restauração ecológica</strong>, utilizando <strong>berçários de corais</strong> para propagação e reintrodução de <strong>espécies ameaçadas</strong>. 
+                        Programas de <strong>monitoramento</strong>, como o <strong>Reef Check Brasil</strong>, são essenciais para avaliar a <strong>saúde dos recifes</strong> e apoiar <strong>políticas públicas de conservação</strong>, como as implementadas na <strong>Área de Proteção Ambiental (APA) Costa dos Corais</strong>.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Economia Azul e o Desenvolvimento Sustentável Marítimo</h3>
+                    <p>
+                        A <strong>Economia Azul</strong> (ou <em>Blue Economy</em>) é um conceito estratégico que propõe a utilização sustentável dos <strong>recursos oceânicos e costeiros</strong> para promover <strong>crescimento econômico</strong>, melhorar os <strong>meios de subsistência</strong> e gerar <strong>empregos</strong>, garantindo ao mesmo tempo a <strong>saúde dos ecossistemas marinhos</strong>. 
+                        No Brasil, essa abordagem está vinculada à agenda da <strong>"Amazônia Azul"</strong>, a área marítima sob jurisdição nacional que abrange cerca de <strong>5,7 milhões de km²</strong>.
+                    </p>
+                    <p>
+                        O objetivo central é equilibrar o <strong>desenvolvimento econômico</strong> com a <strong>conservação ambiental</strong>, integrando setores-chave estratégicos, como:
+                    </p>
+                    <ul>
+                        <li><strong>Pesca e Aquicultura Sustentável:</strong> Gestão de estoques pesqueiros e fomento à aquicultura de baixo impacto, garantindo <strong>segurança alimentar</strong> e proteção da <strong>biodiversidade</strong>.</li>
+                        <li><strong>Turismo Costeiro e Náutico Responsável:</strong> Atividades de lazer que respeitem a <strong>capacidade de suporte</strong> dos ecossistemas e gerem valor compartilhado com as <strong>comunidades locais</strong>.</li>
+                        <li><strong>Biotecnologia Marinha:</strong> Exploração de organismos marinhos para inovação em <strong>fármacos</strong> e produtos de alto valor agregado.</li>
+                        <li><strong>Energias Renováveis Offshore:</strong> Desenvolvimento de projetos de energia eólica e outras fontes marinhas sustentáveis.</li>
+                    </ul>
+                    <p>
+                        A implementação eficaz da <strong>Economia Azul</strong> depende de <strong>governança</strong> robusta, <strong>inovação tecnológica</strong> e uso de ferramentas como o <strong>Planejamento Espacial Marinho (PEM)</strong>, que ajudam a mitigar conflitos entre diferentes usos do mar e assegurar que o <strong>crescimento econômico</strong> seja <strong>ecologicamente responsável</strong> e <strong>socialmente inclusivo</strong>.
+                    </p>
+                </div>
+
+
+                <div class="content-card">
+                    <h3>Tecnologia a Serviço do Mar: Monitoramento e Previsão Avançada</h3>
+                    <p>
+                        O monitoramento do ambiente marinho no Brasil é estruturado por um robusto sistema de observação, essencial para a <strong>segurança da navegação</strong>, exploração de <strong>recursos oceânicos</strong> e <strong>gestão de riscos climáticos</strong>. 
+                        A infraestrutura tecnológica nacional integra diversas plataformas de coleta de dados:
+                    </p>
+                    <ul>
+                        <li><strong>Sensoriamento Remoto por Satélites:</strong> Fornece cobertura espacial ampla, capturando dados essenciais como <strong>temperatura da superfície do mar</strong>, <strong>altura de ondas</strong>, <strong>cor do oceano</strong> e detecção de fenômenos como derramamentos e algas nocivas.</li>
+                        <li><strong>Redes de Observação In Situ (Boias Oceanográficas):</strong> O <strong>Programa Nacional de Boias (PNBOIA)</strong> e o <strong>Sistema de Monitoramento da Costa Brasileira (SiMCosta)</strong> utilizam boias fixas e de deriva para coletar continuamente parâmetros <strong>meteo-oceanográficos</strong> (temperatura, salinidade, pressão, vento e corrente) em tempo real, fundamentais para calibrar modelos e aprimorar a previsão de tempo e mar.</li>
+                        <li><strong>Inteligência Artificial (IA) e Modelagem Numérica:</strong> A IA, associada ao processamento de <strong>Big Data</strong>, analisa o grande volume de dados coletados por satélites e boias. Algoritmos avançados permitem desenvolver <strong>modelos numéricos precisos</strong> para prever o comportamento oceânico, otimizar operações portuárias e emitir alertas ambientais rápidos, fortalecendo a <strong>resiliência costeira</strong> frente às mudanças climáticas.</li>
+                    </ul>
+                    <p>
+                        Essas ferramentas não apenas apoiam políticas públicas de gestão costeira e marinha, mas também garantem a <strong>soberania tecnológica</strong> do Brasil em sua <strong>"Amazônia Azul"</strong>.
+                    </p>
+                </div>
+
+
+                <div class="content-card">
+                    <h3>Saberes Tradicionais e Conservação da Biodiversidade</h3>
+                    <p>
+                        O <strong>conhecimento ecológico tradicional (CET)</strong> dos povos e comunidades tradicionais – incluindo <strong>pescadores artesanais</strong>, <strong>marisqueiras</strong> e <strong>comunidades indígenas</strong> – constitui um acervo indispensável para a compreensão e a gestão sustentável dos <strong>ecossistemas marinhos e costeiros brasileiros</strong>. 
+                        Este conhecimento, acumulado e transmitido por gerações, baseia-se na observação contínua da dinâmica ambiental, englobando:
+                    </p>
+                    <ul>
+                        <li><strong>Ecologia Pesqueira:</strong> Identificação de padrões migratórios, ciclos reprodutivos de espécies e variações nos estoques pesqueiros, fornecendo dados de séries temporais que complementam a pesquisa científica.</li>
+                        <li><strong>Previsão Ambiental:</strong> Capacidade de antecipar mudanças climáticas e sazonais, como variações na maré, vento e temperatura da água, que influenciam diretamente as atividades no mar.</li>
+                        <li><strong>Manejo e Conservação:</strong> Práticas sustentáveis de uso dos recursos e delimitação de áreas de pesca (bancos ou lances de pesca), atuando como mecanismos de conservação da <strong>biodiversidade</strong> e dos territórios marinhos e costeiros.</li>
+                    </ul>
+                    <p>
+                        A integração formal dos <strong>saberes tradicionais</strong> com a <strong>ciência contemporânea</strong> é uma estratégia crucial, reconhecida em iniciativas nacionais e globais (como a <strong>Década da Ciência Oceânica</strong>), para desenvolver <strong>políticas públicas</strong> e planos de manejo mais eficazes, éticos e adaptados às realidades locais, garantindo a proteção da <strong>sociobiodiversidade da Zona Costeira</strong>.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- ---------- CONTEÚDO PRINCIPAL 3 ---------- -->
+        <section class="content">
+                <h2>Ação Local e Engajamento na Cultura Oceânica</h2>
+                <p>
+                    A sustentabilidade marinha e costeira exige mudanças de atitudes em todos os níveis, desde o indivíduo até a participação cívica. O conceito de <strong>Cultura Oceânica</strong>, promovido pela UNESCO, reforça a interconexão entre a saúde dos oceanos e o bem-estar humano, fundamentando práticas de conservação e educação ambiental.
+                </p>
+
+                <!-- AÇÕES PESSOAIS -->
+                <div class="content-card">
+                    <h3>Ações Pessoais: Pequenas Atitudes, Grande Impacto</h3>
+                    <ol>
+                        <li><strong>Gestão de Resíduos Sólidos:</strong> Priorize materiais reutilizáveis e reduza plásticos de uso único, minimizando a poluição marinha.</li>
+                        <li><strong>Descarte Responsável:</strong> Direcione corretamente o lixo, evitando que rios, bueiros e áreas costeiras sejam contaminados.</li>
+                        <li><strong>Consumo Consciente e Cadeia de Suprimentos:</strong> Escolha produtos sustentáveis, prefira pesca responsável e apoie práticas de economia circular, contribuindo para a proteção dos recursos marinhos.</li>
+                    </ol>
+                </div>
+
+                <!-- AÇÕES COLETIVAS -->
+                <div class="content-card">
+                    <h3>Engajamento Cívico e Coletivo: Impacto Comunitário</h3>
+                    <ol>
+                        <li><strong>Voluntariado e Monitoramento Comunitário:</strong> Participe de mutirões de limpeza e projetos de ciência cidadã para monitorar a saúde de praias, rios e manguezais.</li>
+                        <li><strong>Clubes de Ciência e Inovação:</strong> Incentive grupos estudantis e comunitários voltados à sustentabilidade, promovendo protagonismo juvenil e soluções locais.</li>
+                        <li><strong>Fiscalização e Advocacy:</strong> Apoie a implementação de políticas públicas, leis de saneamento e planos de gerenciamento costeiro, fortalecendo a governança ambiental participativa.</li>
+                    </ol>
+                </div>
+
+                <!-- EDUCAÇÃO E PESQUISA -->
+                <div class="content-card">
+                    <h3>Educação e Pesquisa: Conhecimento para a Conservação</h3>
+                    <ol>
+                        <li><strong>Década do Oceano (2021-2030):</strong> Conheça e engaje-se nos objetivos da Década da Ciência Oceânica para o Desenvolvimento Sustentável, promovendo ações baseadas no conhecimento científico global.</li>
+                        <li><strong>Programa Escola Azul Brasil:</strong> Conecte a educação formal com a comunidade, aplicando a Cultura Oceânica em projetos escolares e atividades pedagógicas.</li>
+                        <li><strong>Ciência Aberta e Dados Oficiais:</strong> Utilize informações do ICMBio, INPE e outras instituições para desenvolver pesquisas e projetos baseados em evidências locais, fortalecendo a ciência aplicada à conservação.</li>
+                    </ol>
+                </div>
+            </section>
+
+
+            <!-- ---------- RECURSOS ADICIONAIS ---------- -->
+            <section class="resources">
+                <h2>Recursos Adicionais e Aprofundamento</h2>
+                <p>Links e materiais úteis para estudo:</p>
+
+                <table style="width:100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #0077b6; color: white;">
+                            <th style="padding: 10px; text-align: left;">Tema</th>
+                            <th style="padding: 10px; text-align: left;">Descrição</th>
+                            <th style="padding: 10px; text-align: left;">Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Carbono Azul e Manguezais</td>
+                            <td>Entenda o que é o carbono azul (sequestrado por ecossistemas costeiros e marinhos) e a relevância dos manguezais brasileiros no combate às mudanças climáticas e no mercado de créditos de carbono.</td>
+                            <td><a href="https://solucoes.edp.com.br/blog/o-que-e-carbono-azul/" target="_blank">Plataforma Cazul e Carbono Azul: o que é e importância – EDP</a></td>
+                        </tr>
+                        <tr>
+                            <td>Monitoramento Oceânico no Brasil</td>
+                            <td>Conheça o Programa Nacional de Boias (PNBOIA) da Marinha do Brasil, que coleta e disponibiliza dados meteorológicos e oceanográficos essenciais para a pesquisa, previsão do tempo e segurança no mar.</td>
+                            <td><a href="https://www.marinha.mil.br/chm/dados-do-goos-brasil/pnboia" target="_blank">PNBOIA - Marinha do Brasil</a></td>
+                        </tr>
+                        <tr>
+                            <td>Economia Azul e Amazônia Azul</td>
+                            <td>Aprofunde-se nos conceitos da "Amazônia Azul" (vasta área marítima sob jurisdição brasileira) e da "Economia Azul", discutindo a importância estratégica e econômica do mar para o Brasil (transporte, energia, recursos, etc.).</td>
+                            <td>
+                                <a href="https://www.marinha.mil.br/economia-azul/" target="_blank">Economia Azul - Marinha do Brasil</a> |
+                                <a href="https://www.gov.br/mdr/pt-br/assuntos/desenvolvimento-regional/pcdr/economia-azul" target="_blank">O que é a Amazônia Azul e por que ela é estratégica para o Brasil?</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Década da Ciência Oceânica</td>
+                            <td>Fique por dentro da iniciativa global da ONU (2021-2030) e as ações do Brasil para a conservação e uso sustentável dos oceanos.</td>
+                            <td><a href="https://decada.ciencianomar.mctic.gov.br/" target="_blank">Década da Ciência Oceânica Brasil</a></td>
+                        </tr>
+                        <tr>
+                            <td>Reportagem sobre Manguezais</td>
+                            <td>Artigo que destaca os manguezais como ecossistemas ricos em carbono azul e berçários de vida marinha, reforçando sua relevância na mitigação climática.</td>
+                            <td><a href="https://jornal.usp.br/noticias/recheados-de-carbono-azul-manguezais-ganham-destaque-no-combate-as-mudancas-climaticas/" target="_blank">Recheados de “carbono azul”, manguezais ganham destaque no combate às mudanças climáticas - Jornal da USP</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+
+        </main>
+
+        <!-- ======================== RODAPÉ ======================== -->
+        <footer class="site-footer">
+            <p>&copy; 2025 - Projeto de POO para a 22ª SNCT - Davi Vinícius dos Santos Mello, Rafael Almeida dos Santos, Thiago Gabriel de Souza Lima, Samuel Franklin Valença Pilar, José Ricardo Vergueira de Oliveira</p>
+        </footer>
+
+        <!-- ======================== SCRIPTS JS ======================== -->
+
+        <!-- Polyfill: adiciona compatibilidade com recursos modernos do JavaScript em navegadores antigos -->
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+        <!-- MathJax: responsável por renderizar notação científica e fórmulas matemáticas -->
+        <script id="MathJax-script" async 
+                src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+
+        <!-- Script principal da página -->
+        <script>
+            // Função para mostrar ou esconder um elemento na página (exemplo didático)
+            function mostrarCuriosidade() {
+                var curiosidade = document.getElementById("curiosidade");
+                if (curiosidade.style.display === "none") {
+                    curiosidade.style.display = "block";
+                } else {
+                    curiosidade.style.display = "none";
+                }
+            }
+
+            // Quando a página terminar de carregar, o MathJax processa as fórmulas
+            window.addEventListener('load', () => {
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+            });
+        </script>
+
+    </body>
+</html>
